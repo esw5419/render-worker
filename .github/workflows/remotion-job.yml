@@ -48,7 +48,7 @@ jobs:
           RENDER_KEY: ${{ secrets.RENDER_KEY }}
           ASSET_ID: ${{ inputs.asset_id }}
         run: |
-          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+          curl -fsSL --retry 5 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
             -o "$RUNNER_TEMP/bundle.enc" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID"
           node crypt.cjs dec "$RUNNER_TEMP/bundle.enc" "$RUNNER_TEMP/bundle.tar"
           mkdir -p "$RUNNER_TEMP/job" && tar -xf "$RUNNER_TEMP/bundle.tar" -C "$RUNNER_TEMP/job"
